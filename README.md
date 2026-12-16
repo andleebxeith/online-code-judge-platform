@@ -74,4 +74,4 @@ sandboxing), public GitHub repo with both members' commits/PRs,
 the `docker compose up`/`ps` screenshot (19 app screenshots are in
 `screenshots/`, see `screenshots/INDEX.md`), and finalising the AI
 usage report once the partner details are filled in.
-Contribution: testing and documentation Meera Nafees
+Contribution: testing and documentation Meeral Nafees
