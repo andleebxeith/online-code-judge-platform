@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+*.db
+screenshots/
+capture_screenshots.py
+BUILD_PLAN.md

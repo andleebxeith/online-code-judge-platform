@@ -1,0 +1,15 @@
+$ python tests/test_judge.py
+PASS test_accepted_and_scoring
+PASS test_compare_modes
+PASS test_final_score_ai_unavailable
+PASS test_hidden_case_never_leaks
+PASS test_verdicts_python
+All judge-core tests passed.
+
+$ python tests/test_app.py
+PASS test_seed_idempotent_and_complete
+PASS test_permissions_and_hidden_leak
+PASS test_e2e_journey
+PASS test_ai_response_validation
+PASS test_execution_verdicts_two_languages_and_malicious
+All app tests passed.

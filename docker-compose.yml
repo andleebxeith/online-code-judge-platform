@@ -1,0 +1,51 @@
+# Online Code Judge — single command: docker compose up --build
+services:
+  web:
+    build: .
+    command: python -m app.main
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/judge.db}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+    volumes:
+      - judge-data:/data
+    depends_on:
+      - mailpit
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    build: .
+    command: python -m app.worker
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/judge.db}
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+    volumes:
+      - judge-data:/data
+    # Student code runs here: no outbound network from the worker.
+    networks:
+      - internal
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  judge-data:
+
+networks:
+  internal:
+    internal: true
